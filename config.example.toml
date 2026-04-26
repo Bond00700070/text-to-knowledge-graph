@@ -1,0 +1,41 @@
+# kgbuilder example configuration.
+# Copy to config.toml and edit as needed, then:
+#   kgbuilder build input.txt -o graph.html -c config.toml
+
+[llm]
+# provider = "openai" | "ollama"
+provider = "ollama"
+model    = "llama3.1:8b"
+# Override the default endpoint. Leave unset for the provider default.
+# base_url = "http://localhost:11434"
+# Env-var name to read the API key from when provider = "openai".
+api_key_env = "OPENAI_API_KEY"
+temperature = 0.0
+timeout     = 120.0
+
+[extract]
+# Chunk size in characters. Stay well under the model's context window.
+chunk_chars             = 4000
+chunk_overlap           = 200
+max_triples_per_chunk   = 30
+
+[canonicalize]
+# "rules" (deterministic), "llm" (extra clustering pass), or "off".
+mode = "rules"
+
+# Explicit alias map: every variant is folded to the canonical name.
+[canonicalize.aliases]
+"United States" = ["USA", "U.S.", "U.S.A.", "the US", "America"]
+"United Kingdom" = ["UK", "U.K.", "Britain", "Great Britain"]
+
+[infer]
+enabled            = true
+max_inferred_edges = 50
+
+[render]
+# vis-network from a CDN. Swap for a local copy to go fully offline:
+#   curl -o vis-network.min.js https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js
+#   vis_source = "./vis-network.min.js"
+vis_source = "https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"
+physics    = true
+title      = "knowledge graph"
