@@ -193,7 +193,9 @@ class StubClient:
 def make_client(cfg, *, http_client: Optional[httpx.Client] = None) -> LLMClient:
     """Build a client from a kgbuilder.config.Config.llm section."""
     p = cfg.llm.provider
-    if p == "openai":
+    # "xai" (Grok) reuses the OpenAI client: the xAI API is
+    # chat-completions compatible.
+    if p in ("openai", "xai"):
         return OpenAIClient(model=cfg.llm.model,
                              api_key=cfg.api_key(),
                              base_url=cfg.llm.base_url,
