@@ -13,7 +13,7 @@ else:
     import tomli as tomllib  # type: ignore
 
 
-VALID_PROVIDERS = ("openai", "ollama")
+VALID_PROVIDERS = ("openai", "ollama", "xai")
 VALID_CANON_MODES = ("rules", "llm", "off")
 
 
@@ -96,6 +96,12 @@ def _from_dict(raw: dict) -> Config:
                     f"llm.provider must be one of {VALID_PROVIDERS}, "
                     f"got {llm['provider']!r}")
             cfg.llm.provider = llm["provider"]
+            if cfg.llm.provider == "xai":
+                # Grok (xAI) speaks the OpenAI chat-completions schema,
+                # so it reuses OpenAIClient with a different base URL.
+                cfg.llm.base_url = cfg.llm.base_url or "https://api.x.ai/v1"
+                if llm.get("api_key_env") is None:
+                    cfg.llm.api_key_env = "XAI_API_KEY"
         for k in ("model", "base_url", "api_key_env"):
             if k in llm:
                 setattr(cfg.llm, k, llm[k])
