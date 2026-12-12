@@ -218,3 +218,37 @@ Every test runs locally with no network or API keys:
 ## license
 
 MIT.
+
+## Using Grok (xAI)
+
+kgbuilder talks to anything that speaks the OpenAI chat-completions schema, and Grok
+is available as its own provider name so you do not have to hand-set the URL:
+
+```toml
+[llm]
+provider = "xai"                   # alias for the OpenAI-compatible client
+model = "grok-4.7"
+# base_url defaults to https://api.x.ai/v1
+# api_key_env defaults to XAI_API_KEY
+```
+
+```bash
+export XAI_API_KEY="..."           # create a key at console.x.ai
+kgbuilder build chapter.txt -o graph.html -c config.toml
+```
+
+The same thing without the alias:
+
+```toml
+[llm]
+provider = "openai"
+model = "grok-4.7"
+base_url = "https://api.x.ai/v1"
+api_key_env = "XAI_API_KEY"
+```
+
+The xAI API is billed per token and has no free tier, so the key needs credits on
+console.x.ai before a build will run.
+
+> Status: the `xai` provider is wired in the code, but no build in this repository has
+> been run against the live xAI API. No request has been made with a real key here.
