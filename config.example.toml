@@ -3,7 +3,7 @@
 #   kgbuilder build input.txt -o graph.html -c config.toml
 
 [llm]
-# provider = "openai" | "ollama"
+# provider = "openai" | "ollama" | "xai"
 provider = "ollama"
 model    = "llama3.1:8b"
 # Override the default endpoint. Leave unset for the provider default.
@@ -12,6 +12,14 @@ model    = "llama3.1:8b"
 api_key_env = "OPENAI_API_KEY"
 temperature = 0.0
 timeout     = 120.0
+
+# Grok (xAI). "xai" is an alias for the OpenAI-compatible client with
+# the base URL and key env below filled in by default.
+# export XAI_API_KEY="..."   # key from console.x.ai
+# provider = "xai"
+# model = "grok-4.7"
+# base_url = "https://api.x.ai/v1"
+# api_key_env = "XAI_API_KEY"
 
 [extract]
 # Chunk size in characters. Stay well under the model's context window.
